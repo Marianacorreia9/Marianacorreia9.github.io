@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio | Mariana Correia Santos</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --lilas-escuro: #4b3062;
+            --lilas: #9b79c9;
+            --lilas-medio: #b99bdf;
+            --lilas-claro: #eee5f8;
+            --fundo: #f8f3fc;
+            --texto: #30283a;
+            --branco: #ffffff;
+            --sombra: 0 12px 30px rgba(91, 59, 120, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--texto);
+            background:
+                linear-gradient(90deg, rgba(185,155,223,.14) 50%, transparent 50%) 0 0/42px 42px,
+                var(--fundo);
+            line-height: 1.6;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            min-height: 78px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #c5a8e5, #a57dcc);
+            box-shadow: 0 4px 16px rgba(70, 40, 100, .14);
+        }
+
+        header h1 {
+            font-family: 'DM Serif Display', serif;
+            color: #352143;
+            font-size: 1.55rem;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        nav a {
+            color: #352143;
+            text-decoration: none;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        section {
+            padding: 90px 7%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: auto;
+        }
+
+        #inicio {
+            min-height: calc(100vh - 78px);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg,
+                    rgba(255,255,255,.78) 0%,
+                    rgba(255,255,255,.78) 47%,
+                    rgba(246,238,252,.92) 47%,
+                    rgba(246,238,252,.92) 100%);
+        }
+
+        #inicio::before {
+            content: "♡";
+            position: absolute;
+            right: 6%;
+            top: 45px;
+            color: rgba(128, 89, 171, .25);
+            font-size: 80px;
+        }
+
+        #inicio::after {
+            content: "✿";
+            position: absolute;
+            left: 3%;
+            bottom: 25px;
+            color: rgba(128, 89, 171, .24);
+            font-size: 58px;
+        }
+
+        .inicio {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 390px minmax(420px, 1fr);
+            gap: 65px;
+            align-items: center;
+        }
+
+        .inicio-imagem {
+            order: -1;
+            background: white;
+            padding: 12px;
+            border-radius: 4px;
+            box-shadow: var(--sombra);
+            max-width: 390px;
+            justify-self: center;
+            transform: rotate(-1deg);
+            position: relative;
+        }
+
+        .inicio-imagem::before {
+            content: "୨୧";
+            position: absolute;
+            top: -42px;
+            right: 18px;
+            color: #a57dcc;
+            font-size: 43px;
+            transform: rotate(8deg);
+        }
+
+        .inicio-imagem::after {
+            content: "♡";
+            position: absolute;
+            left: -38px;
+            bottom: 30px;
+            color: #a57dcc;
+            font-size: 50px;
+        }
+
+        .foto-perfil {
+            display: block;
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .inicio-texto .destaque {
+            display: inline-block;
+            padding: 6px 15px;
+            margin-bottom: 16px;
+            background: #e7d8f5;
+            color: #6d4792;
+            font-weight: 700;
+            border-radius: 3px;
+        }
+
+        .inicio-texto h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(3rem, 6vw, 5.2rem);
+            line-height: 1;
+            color: #3e2751;
+            margin-bottom: 24px;
+        }
+
+        .inicio-texto h2 span {
+            display: inline;
+            background: #eadcf5;
+            padding: 0 8px;
+        }
+
+        .inicio-texto > p:not(.destaque) {
+            max-width: 650px;
+            font-size: 1.06rem;
+            margin-bottom: 30px;
+        }
+
+        .botao {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 14px 25px;
+            background: linear-gradient(135deg, #9b79c9, #76529d);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 700;
+            box-shadow: 0 7px 0 #65468a, 0 12px 22px rgba(91,59,120,.18);
+            transition: .2s;
+        }
+
+        .botao:hover {
+            transform: translateY(3px);
+            box-shadow: 0 4px 0 #65468a, 0 8px 15px rgba(91,59,120,.18);
+        }
+
+        section h2 {
+            text-align: center;
+            font-family: 'DM Serif Display', serif;
+            color: var(--lilas-escuro);
+            font-size: 2.7rem;
+            margin-bottom: 45px;
+        }
+
+        section h2::after {
+            content: "";
+            display: block;
+            width: 75px;
+            height: 4px;
+            margin: 12px auto 0;
+            border-radius: 10px;
+            background: var(--lilas-medio);
+        }
+
+        #sobre {
+            background: rgba(255,255,255,.72);
+        }
+
+        .sobre-mim {
+            max-width: 900px;
+            margin: auto;
+            padding: 38px 45px;
+            background: white;
+            border-left: 7px solid #a57dcc;
+            border-radius: 10px;
+            box-shadow: var(--sombra);
+        }
+
+        .sobre-informacoes p {
+            font-size: 1.05rem;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 32px 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--sombra);
+            border: 1px solid #eadff3;
+            transition: .25s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: #b99bdf;
+        }
+
+        .card > i {
+            font-size: 2.3rem;
+            color: #8d67ba;
+            margin-bottom: 14px;
+        }
+
+        .card h3 {
+            color: var(--lilas-escuro);
+            margin-bottom: 9px;
+        }
+
+        .icone-projeto {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 16px;
+            display: grid;
+            place-items: center;
+            background: var(--lilas-claro);
+            border-radius: 50%;
+            font-size: 1.45rem;
+            color: #8d67ba;
+        }
+
+        .link-projeto {
+            display: inline-block;
+            margin-top: 16px;
+            color: #76529d;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .link-projeto:hover {
+            text-decoration: underline;
+        }
+
+        #hobbies {
+            background: #eee5f8;
+        }
+
+        .hobbies {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .hobby {
+            background: white;
+            padding: 27px 16px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 7px 20px rgba(91,59,120,.1);
+            transition: .25s;
+        }
+
+        .hobby:hover {
+            transform: translateY(-5px);
+        }
+
+        .hobby i {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 12px;
+            color: #8d67ba;
+        }
+
+        .hobby h3 {
+            color: var(--lilas-escuro);
+            margin-bottom: 8px;
+        }
+
+        #redes {
+            background: rgba(255,255,255,.72);
+        }
+
+        .redes {
+            max-width: 750px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .rede {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            color: var(--texto);
+            background: white;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: var(--sombra);
+            transition: .25s;
+        }
+
+        .rede:hover {
+            transform: translateY(-5px);
+            background: #f7f1fc;
+        }
+
+        .rede > i {
+            font-size: 2.5rem;
+            color: #8d67ba;
+        }
+
+        .rede h3 {
+            color: var(--lilas-escuro);
+        }
+
+        #contato {
+            background: linear-gradient(135deg, #b99bdf, #9470c2);
+            color: white;
+        }
+
+        #contato h2 {
+            color: white;
+        }
+
+        #contato h2::after {
+            background: white;
+        }
+
+        .contato {
+            text-align: center;
+        }
+
+        .contato > p {
+            margin-bottom: 28px;
+        }
+
+        .contato-botoes {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .contato .botao {
+            background: white;
+            color: #5b3b78;
+            box-shadow: 0 6px 0 #76529d;
+        }
+
+        footer {
+            padding: 24px;
+            text-align: center;
+            background: #3c2850;
+            color: #eee5f8;
+        }
+
+        /* ===== RESPONSIVO ===== */
+
+        @media (max-width: 950px) {
+            header {
+                padding: 18px 5%;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 13px;
+            }
+
+            section {
+                padding: 70px 5%;
+            }
+
+            .inicio {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .inicio-imagem {
+                order: 0;
+                max-width: 430px;
+                margin: auto;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .hobbies {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.3rem;
+            }
+
+            nav a {
+                font-size: .82rem;
+            }
+
+            #inicio {
+                background: var(--fundo);
+            }
+
+            .inicio-texto h2 {
+                font-size: 3rem;
+            }
+
+            .sobre-mim {
+                padding: 25px;
+            }
+
+            .hobbies,
+            .redes {
+                grid-template-columns: 1fr;
+            }
+
+            .foto-perfil {
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Portfólio</h1>
+
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#formacao">Formação</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#hobbies">Hobbies</a></li>
+                <li><a href="#redes">Redes Sociais</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <section id="inicio">
+
+        <div class="container inicio">
+
+            <div class="inicio-texto">
+
+                <p class="destaque">
+                    Estudante de Desenvolvimento de Sistemas
+                </p>
+
+                <h2>
+                 <span>Prazer, Mariana!</span>
+                </h2>
+
+                <p>
+                    Estudante, criativa e descobrindo
+                    novas possibilidades através da tecnologia.
+                </p>
+
+                <a href="#projetos" class="botao">
+                    Conheça meus projetos
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="inicio-imagem">
+
+                <img src="fotoportifolio.jpeg"
+                     class="foto-perfil"
+                     alt="Foto de Mariana">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section id="sobre">
+
+        <div class="container">
+
+            <h2>Sobre mim</h2>
+
+            <div class="sobre-mim">
+
+                <div class="sobre-informacoes">
+
+                    <p>
+                        Sou uma pessoa criativa, organizada e curiosa,
+                        que gosta de aprender e conhecer novas áreas.
+                        Atualmente, estou cursando Desenvolvimento de
+                        Sistemas no SENAI e tenho interesse por tecnologia
+                        e por atividades que envolvem criatividade, como
+                        fotografia e edição de vídeos. Gosto de transformar
+                        ideias em projetos e desenvolver novas habilidades.
+                        No meu tempo livre, gosto de ouvir música, viajar,
+                        ir a shows, sair com minhas amigas, jogar e cozinhar,
+                        experiências que também contribuem para minha
+                        criatividade e para a forma como desenvolvo
+                        novas ideias.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section id="formacao">
+
+        <div class="container">
+
+            <h2>Minha formação</h2>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <i class="fa-solid fa-school"></i>
+
+                    <h3>Ensino Médio</h3>
+
+                    <p>
+                        Ensino Médio em andamento.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <i class="fa-solid fa-laptop-code"></i>
+
+                    <h3>Desenvolvimento de Sistemas</h3>
+
+                    <p>
+                        Curso Técnico em Desenvolvimento
+                        de Sistemas — SENAI.
+                        <br>
+                        Em andamento.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <i class="fa-solid fa-flask"></i>
+
+                    <h3>Curso de Química</h3>
+
+                    <p>
+                        Curso de Química realizado
+                        pela Plataforma MEC.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section id="projetos">
+
+        <div class="container">
+
+            <h2>Meus projetos</h2>
+
+            <div class="cards">
+
+                <div class="card projeto">
+
+                    <div class="icone-projeto">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+
+                    <h3>Shark Tank</h3>
+
+                    <p>
+                        Projeto desenvolvido durante minha formação,
+                        envolvendo criatividade, empreendedorismo
+                        e apresentação de ideias.
+                    </p>
+
+                    <a href="https://www.canva.com/design/DAHHBfrJISQ/scIBxrDwHFYXWuXb03kTJg/edit"
+                       target="_blank"
+                       class="link-projeto">
+                        Ver projeto →
+                    </a>
+
+                </div>
+
+
+                <div class="card projeto">
+
+                    <div class="icone-projeto">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                    </div>
+
+                    <h3>TECHFOCO</h3>
+
+                    <p>
+                        Sistema inteligente pensado para promover
+                        o uso consciente do celular no ambiente escolar.
+                    </p>
+
+                    <a href="https://www.canva.com/design/DAHK5IWT5rw/C0-_yw5MBEMmSpyikuuVVQ/edit"
+                       target="_blank"
+                       class="link-projeto">
+                        Ver projeto →
+                    </a>
+
+                </div>
+
+
+                <div class="card projeto">
+
+                    <div class="icone-projeto">
+                        <i class="fa-solid fa-candy-cane"></i>
+                    </div>
+
+                    <h3>Empresa de Brigadeiros</h3>
+
+                    <p>
+                        Projeto escolar envolvendo a criação
+                        e desenvolvimento de uma empresa de brigadeiros.
+                    </p>
+
+                    <a href="https://www.canva.com/design/DAGqjF-58WE/2jM3QMwEQEN2Su_TAn4Iqg/edit"
+                       target="_blank"
+                       class="link-projeto">
+                        Ver projeto →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section id="hobbies">
+
+        <div class="container">
+
+            <h2>Meus hobbies</h2>
+
+            <div class="hobbies">
+
+                <div class="hobby">
+                    <i class="fa-solid fa-music"></i>
+                    <h3>Música</h3>
+                    <p>
+                        Gosto de ouvir música
+                        no meu tempo livre.
+                    </p>
+                </div>
+
+
+                <div class="hobby">
+                    <i class="fa-solid fa-camera"></i>
+                    <h3>Fotografia</h3>
+                    <p>
+                        Gosto de registrar momentos
+                        e lugares especiais.
+                    </p>
+                </div>
+
+
+                <div class="hobby">
+                    <i class="fa-solid fa-plane"></i>
+                    <h3>Viajar</h3>
+                    <p>
+                        Gosto de conhecer novos lugares
+                        e viver novas experiências.
+                    </p>
+                </div>
+
+
+                <div class="hobby">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <h3>Jogar</h3>
+                    <p>
+                        Gosto de jogar nas horas vagas
+                        e me divertir com diferentes jogos.
+                    </p>
+                </div>
+
+
+                <div class="hobby">
+                    <i class="fa-solid fa-utensils"></i>
+                    <h3>Cozinhar</h3>
+                    <p>
+                        Gosto de cozinhar e experimentar
+                        novas receitas.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section id="redes">
+
+        <div class="container">
+
+            <h2>Redes sociais</h2>
+
+            <div class="redes">
+
+                <a href="https://www.instagram.com/correia.by.mari/"
+                   target="_blank"
+                   class="rede">
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <div>
+                        <h3>Instagram</h3>
+                        <p>Meu perfil</p>
+                    </div>
+
+                </a>
+
+
+                <a href="https://github.com/Marianacorreia9"
+                   target="_blank"
+                   class="rede">
+
+                    <i class="fa-brands fa-github"></i>
+
+                    <div>
+                        <h3>GitHub</h3>
+                        <p>Meus projetos e códigos</p>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section id="contato">
+
+        <div class="container contato">
+
+            <h2>Entre em contato</h2>
+
+            <p>
+                Gostaria de conversar comigo?
+                Escolha uma das opções abaixo.
+            </p>
+
+            <div class="contato-botoes">
+
+                <a href="mailto:mariana.correia.s15@gmail.com"
+                   class="botao">
+
+                    <i class="fa-solid fa-envelope"></i>
+                    Enviar e-mail
+
+                </a>
+
+
+                <a href="https://wa.me/5519971322569"
+                   target="_blank"
+                   class="botao">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+                    WhatsApp
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <p>
+            © 2026 Mariana Correia Santos
+        </p>
+
+    </footer>
+
+</body>
+</html>
